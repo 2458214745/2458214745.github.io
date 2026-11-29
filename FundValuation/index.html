@@ -113,7 +113,7 @@ html[data-fresh="0"] td.tcol{opacity:.3}
 setTimeout(function(){try{document.documentElement.setAttribute("data-fresh","1");}catch(e){}},3000);})();
 </script></head><body><div class="container"><section class="card card-watch">
 <h3>持仓概况</h3>
-<div class="sub-line" id="valStamp">📅 <span id="stampDate">2026-11-27</span> ⏰ 生成时间 <span id="stampTime">00:30:54</span></div>
+<div class="sub-line" id="valStamp">📅 <span id="stampDate">2026-11-27</span> ⏰ 生成时间 <span id="stampTime">01:00:14</span></div>
 <div class="summary-bar"><span>共 <b>8</b> 只</span><span>约 <b>13040</b> 元</span><span>今日预计总盈亏 <b id="pnlTotal" class="rise">+199.18</b> 元</span></div>
 </section>
 <section class="card card-hold">
@@ -678,4 +678,404 @@ for(var i=0;i<cs.length;i++){var c=cs[i],h=titleOf(c);var nw=c.querySelector(".n
 say(out.join(BR));
 },900);}
 })();
-</script></body></html>
+</script><script>
+/* t-live-v1  2026-11-30 由 App 模板注入：实时拉估值写 T 列（基准日由 window.__TD__ 提供） */
+window.__TD__ = "2026-11-27";
+/* 基金估值页面实时刷新（运行时唯一能改 T 列 的脚本）
+   写入范围：T 列、拉取时间戳、总盈亏文字。禁止写 T-1~T-5（归后端静态值）。
+   触发：打开页面 / 手动刷新 / 回前台。不设定时器。
+   2026-11-05 修复：删除「setCell(tds[o.ri], fmt(rz))」一行。
+       原因：接口 valuation 与 rzzl 同源同值，写 T-1 会让 T-1 恒等于 T，
+            后端算好的 +10.17 一加载就被覆盖成 -1.55。
+   总盈亏双写说明：本脚本 setTotal() 与 inject_copy.py 的 PNL_JS 都会写总盈亏，
+       两者口径若不一致会出现闪值，改动时需同步核对。 */
+(function () {
+  "use strict";
+  var API = "https://www.xqy2024.com/fundsApi/api";
+  var AUSER = atob("MjQ1ODIxNDc0NQ=="), APASS = atob("cXF6aDExMjA=");
+
+  /* 开页第一帧：先读出构建时间戳(与留底比新旧用)，再把时间格覆写为「进入页面时间」——构建时间永不外显 */
+  var _dE = document.getElementById("stampDate"), _tE = document.getElementById("stampTime");
+  var _buildT = 0;
+  if (_dE && _tE) {
+    try {
+      var _bd = new Date((_dE.textContent || "").trim() + "T" + (_tE.textContent || "").trim());
+      if (!isNaN(_bd.getTime())) _buildT = _bd.getTime();
+    } catch (e0) {}
+    var _dV = (window.__TD__ || ymd()), _tV = hms();
+    setText(_dE, _dV);
+    setText(_tE, _tV);
+  }
+
+  /* 当日留底(localStorage)：首渲染前同步读上次成功拉取的数据并就地落值 → F5 首帧=上次实时值，不倒跳 */
+  var FKEY = "pjValFloor", _floor = null;
+  function hmsOf(ms) {
+    var d = new Date(ms), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+  }
+  function floorRead() {
+    try {
+      var raw = localStorage.getItem(FKEY);
+      if (!raw) return null;
+      var f = JSON.parse(raw);
+      if (!f || !f.m || f.d !== ymd()) return null;   /* 跨日弃用 */
+      return f;
+    } catch (e) { return null; }
+  }
+  function floorSave(map) {
+    try {
+      var old = floorRead(), m = (old && old.m) ? old.m : {};   /* 合并留底，防部分缺码丢旧底 */
+      for (var c in map) {
+        if (map[c] && map[c].valuation !== undefined)
+          m[c] = { valuation: map[c].valuation, rzzl: map[c].rzzl };
+      }
+      localStorage.setItem(FKEY, JSON.stringify({ d: ymd(), t: Date.now(), m: m }));
+    } catch (e) {}
+  }
+  _floor = floorRead();
+  if (_floor) {
+    if (!_buildT || _floor.t > _buildT) {
+      try { apply(_floor.m, collect().tables); } catch (e) {}
+    } else {
+      _floor = null;   /* 留底比构建快照旧 → 弃用，防首帧倒跳 */
+    }
+  }
+
+  function fmt(v) { v = Number(v); return (v >= 0 ? "+" : "") + v.toFixed(2); }
+  function col(v) { return v > 0 ? "#ff7b72" : (v < 0 ? "#7ee787" : "#d4d4d4"); }
+  function hms() {
+    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+  }
+  function fnv(s) {
+    var b = new TextEncoder().encode(s), h = 2166136261;
+    for (var i = 0; i < b.length; i++) { h = Math.imul(h ^ b[i], 16777619) >>> 0; }
+    return ("00000000" + h.toString(16)).slice(-8);
+  }
+  function b64u8(str) {
+    var b = new TextEncoder().encode(str), s = "", CH = 8192;
+    for (var i = 0; i < b.length; i += CH) {
+      s += String.fromCharCode.apply(null, b.subarray(i, i + CH));
+    }
+    return btoa(s);
+  }
+  function ymd() {
+    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+
+  function stampBq() {
+    var el = document.getElementById("valStamp");
+    if (el) return el;
+    var bqs = document.querySelectorAll("blockquote");
+    for (var i = 0; i < bqs.length; i++) {
+      if (bqs[i].textContent.indexOf("估值拉取时间") >= 0 || bqs[i].textContent.indexOf("刷新") >= 0) return bqs[i];
+    }
+    return null;
+  }
+
+  function setStamp(ok) {
+    var el = stampBq();
+    if (!el) return;
+    if (el.classList.contains("stamp-pending")) el.classList.remove("stamp-pending");
+    var dEl = document.getElementById("stampDate"), tEl = document.getElementById("stampTime");
+    if (ok) {
+      if (dEl && tEl) {
+        setText(dEl, (window.__TD__ || ymd()));
+        setText(tEl, hms());
+        var _noteOk = document.getElementById("stampNote");
+        if (_noteOk && _noteOk.textContent.indexOf("实时拉取失败") >= 0) setText(_noteOk, "");
+      } else {
+        setHtml(el, el.innerHTML.replace(/📅 [0-9]{4}-[0-9]{2}-[0-9]{2} ⏰ 估值拉取时间 [0-9:]+/,
+          "📅 " + ymd() + " ⏰ 估值拉取时间 " + hms()));
+      }
+    } else {
+      var _n = document.getElementById("stampNote");
+      if (!_n) { _n = document.createElement("span"); _n.id = "stampNote"; el.appendChild(_n); }
+      if (_n.textContent.indexOf("实时拉取失败") < 0) {
+        setText(_n, (_n.textContent ? _n.textContent : "") + (_floor
+          ? "（实时拉取失败，显示留底 " + hmsOf(_floor.t) + " 数据）"
+          : "（实时拉取失败，显示生成时快照）"));
+      }
+    }
+  }
+  function setTotal(pnl) {
+    var el = document.getElementById("pnlTotal");
+    if (el) {
+      setText(el, fmt(pnl));
+      setCls(el, pnl > 0 ? "rise" : (pnl < 0 ? "fall" : ""));
+      return;
+    }
+    var bqs = document.querySelectorAll("blockquote");
+    for (var i = 0; i < bqs.length; i++) {
+      if (bqs[i].innerHTML.indexOf("今日预计总盈亏") >= 0) {
+        setHtml(bqs[i], bqs[i].innerHTML.replace(/今日预计总盈亏：[+\-0-9.]+/,
+          "今日预计总盈亏：" + fmt(pnl)));
+        return;
+      }
+    }
+  }
+
+  function collect() {
+    var out = [], codes = {}, ts = document.querySelectorAll("table");
+    for (var t = 0; t < ts.length; t++) {
+      var ths = ts[t].querySelectorAll("thead th");
+      if (!ths.length) continue;
+      var H = [];
+      for (var i = 0; i < ths.length; i++) H.push(ths[i].textContent.trim());
+      var vi = H.indexOf("T"), ri = H.indexOf("T-1");
+      if (vi < 0 || ri < 0) continue;
+      var ai = H.indexOf("持仓金额");
+      if (ai < 0) ai = H.indexOf("金额");
+      var rows = ts[t].querySelectorAll("tbody tr"), rr = [];
+      for (var r = 0; r < rows.length; r++) {
+        var tds = rows[r].querySelectorAll("td");
+        if (tds.length < H.length) continue;
+        var c = tds[0].textContent.trim();
+        if (!/^\d{6}$/.test(c)) continue;
+        codes[c] = 1;
+        rr.push(tds);
+      }
+      if (!rr.length) continue;
+      var sub = null, pv = ts[t].previousElementSibling;
+      for (var k = 0; k < 4 && pv; k++) {
+        if (pv.tagName === "BLOCKQUOTE" && pv.textContent.indexOf("预计盈亏") >= 0) { sub = pv; break; }
+        pv = pv.previousElementSibling;
+      }
+      out.push({ tds: rr, vi: vi, ri: ri, ai: ai, sub: sub });
+    }
+    return { tables: out, codes: Object.keys(codes) };
+  }
+  /* 守卫写入助手：比对浏览器现挂值，同值零写入（数据类写入只允许经由这三个助手） */
+  function setText(el, s) { if (el) { var v = String(s); if (el.textContent !== v) el.textContent = v; } }
+  function setCls(el, c) { if (el && el.className !== c) el.className = c; }
+  function setHtml(el, h) { if (el && el.innerHTML !== h) el.innerHTML = h; }
+  function setCell(td, s, cls, num) {
+    setText(td, s);
+    if (cls !== undefined) setCls(td, cls);
+    /* 2026-11-06 修复：同步写 data-num（带符号）。
+       原实现只写绝对值文本，不写 data-num，导致 pnl-mode 的 cnum()
+       读不到符号，跌的基金被当成涨的，盈亏方向整个反了。 */
+    if (td) {
+      if (num === undefined || num === null || !isFinite(num)) {
+        if (td.hasAttribute("data-num")) td.removeAttribute("data-num");
+      } else {
+        var nv = String(num);
+        if (td.getAttribute("data-num") !== nv) td.setAttribute("data-num", nv);
+      }
+    }
+  }
+
+  /* 今天(北京时间) YYYY-MM-DD */
+  function todayStr() {
+    var d = new Date();
+    var b = new Date(d.getTime() + (d.getTimezoneOffset() + 480) * 60000);
+    var m = b.getMonth() + 1, dd = b.getDate();
+    return b.getFullYear() + "-" + (m < 10 ? "0" + m : m) + "-" + (dd < 10 ? "0" + dd : dd);
+  }
+
+  /* ===== 2026-11-06 t-fresh: 消除「构建值 → 实时值」的刷新跳变 =====
+     问题：静态 HTML 里的 T 列永远是构建那一刻的数据，刷新时先看到它，
+           再被实时接口覆盖，视觉上就是「跳一下」。
+     做法：
+       1) 每次拉到实时数据就存一份今日快照（localStorage）
+       2) 下次载入时，若有今日快照，首帧直接用快照渲染（无需等待网络）
+       3) 无快照时，head 里的 t-fresh 脚本已把 T 列置为淡态，
+          数据到达后一次性恢复，用户不会看到「旧值→新值」
+       4) 3 秒兑底在 head 内联脚本里，不依赖本文件  */
+  var SNAP_PREFIX = "fval:snap:";
+
+  function setFresh() {
+    try { document.documentElement.setAttribute("data-fresh", "1"); } catch (e) {}
+  }
+
+  function snapKey() { return SNAP_PREFIX + todayStr(); }
+
+  function snapRead() {
+    try {
+      var raw = localStorage.getItem(snapKey());
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || !o.m) return null;
+      return o.m;
+    } catch (e) { return null; }
+  }
+
+  function snapSave(c) {
+    try {
+      var m = {}, cnt = 0;
+      for (var t = 0; t < c.tables.length; t++) {
+        var o = c.tables[t];
+        for (var r = 0; r < o.tds.length; r++) {
+          var td = o.tds[r][o.vi];
+          if (!td) continue;
+          var dn = td.getAttribute("data-num");
+          var x = (dn === null || dn === "") ? NaN : parseFloat(dn);
+          if (!isFinite(x)) continue;
+          m[o.tds[r][0].textContent.trim()] = x;
+          cnt++;
+        }
+      }
+      if (!cnt) return;
+      localStorage.setItem(snapKey(), JSON.stringify({ ts: Date.now(), m: m }));
+      /* 清掉非今日快照，避免臆数据 */
+      var keys = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(SNAP_PREFIX) === 0 && k !== snapKey()) keys.push(k);
+      }
+      for (var j = 0; j < keys.length; j++) localStorage.removeItem(keys[j]);
+    } catch (e) {}
+  }
+
+  function restoreSnap() {
+    var m = snapRead();
+    if (!m) return false;
+    var c = collect(), hit = 0;
+    for (var t = 0; t < c.tables.length; t++) {
+      var o = c.tables[t];
+      for (var r = 0; r < o.tds.length; r++) {
+        var code = o.tds[r][0].textContent.trim();
+        if (!(code in m)) continue;
+        var v = Number(m[code]);
+        if (!isFinite(v)) continue;
+        setCell(o.tds[r][o.vi], Math.abs(v).toFixed(2),
+                v > 0 ? "rise" : (v < 0 ? "fall" : ""), v);
+        hit++;
+      }
+    }
+    if (hit) { setFresh(); return true; }
+    return false;
+  }
+
+  function apply(map, tables) {
+    for (var t = 0; t < tables.length; t++) {
+      var o = tables[t];
+      for (var r = 0; r < o.tds.length; r++) {
+        var tds = o.tds[r], q = map[tds[0].textContent.trim()];
+        if (!q) continue;
+        /* 2026-11-06：T 列只放「今天」的净值涨跌。
+           valuation/rzzl 对应的是 zxjzrq 那天，跨日后它是昨天的值，
+           不能再当作 T。日期不符则清成 —。 */
+        var qd = q.zxjzrq || "";
+        var qdt = String(q.data_time || "").slice(0, 10);   /* 估值数据时间 */
+        var _today = (window.__TD__ || todayStr());
+        if ((qd && qd === _today) || (qdt && qdt === _today)) {
+          var v = Number(q.valuation);
+          /* 表格内不显示正负号，红绿表意 */
+          setCell(tds[o.vi], Math.abs(v).toFixed(2),
+                  v > 0 ? "rise" : (v < 0 ? "fall" : ""),
+                  isFinite(v) ? v : null);
+        } else {
+          setCell(tds[o.vi], "—", "", null);
+        }
+        /* T-1~T-5 由后端按净值日期严格对齐生成，前端不得覆盖。 */
+      }
+    }
+  }
+
+  async function refresh() {
+    try {
+      var r = await fetch(API + "/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: AUSER, password: APASS })
+      });
+      if (!r.ok) throw new Error("login");
+      var tj = await r.json();
+      var tok = tj.accessToken || "";
+      if (!tok) throw new Error("token");
+      var c = collect();
+      if (!c.codes.length) { setStamp(true); return; }
+      r = await fetch(API + "/market/quotes/batch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + tok },
+        body: JSON.stringify({ codes: c.codes })
+      });
+      if (!r.ok) throw new Error("batch");
+      var arr = (await r.json()).data || [], map = {};
+      var _maxD = "";
+      for (var i = 0; i < arr.length; i++) {
+        map[arr[i].code] = arr[i];
+        var _d = arr[i].zxjzrq || "";
+        if (_d > _maxD) _maxD = _d;   /* 全表最新净值日期 */
+      }
+      try { if (_maxD) document.documentElement.setAttribute("data-nav-date", _maxD); } catch (e) {}
+      apply(map, c.tables);
+      floorSave(map);
+      snapSave(c);
+      setStamp(true);
+      setFresh();
+    } catch (e) {
+      setStamp(false);
+      setFresh();
+    }
+  }
+  /* 首帧：有今日快照立即渲染，不等网络，零跳变 */
+  try { restoreSnap(); } catch (e) {}
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", refresh);
+  } else {
+    refresh();
+  }
+  document.addEventListener("phasechange", function () { refresh(); });
+})();
+
+
+/* ---------- 表头点击排序：同列 首点升序→再点降序→三下恢复原序(去箭头)；换列从升序重来；数字按值、文本按字典序、空值置底 ---------- */
+(function () {
+  "use strict";
+  function sortRows(tb, idx, asc) {
+    var rows = Array.prototype.slice.call(tb.tBodies[0].rows);
+    var pre = rows.map(function (r) {
+      var t = (r.cells[idx] ? r.cells[idx].textContent : "").trim();
+      var cc = t.replace(/,/g, "");
+      var nv = /^[+-]?\d+(\.\d+)?$/.test(cc) ? parseFloat(cc) : null;
+      return { r: r, t: t, n: nv };
+    });
+    pre.sort(function (a, b) {
+      if (a.n !== null && b.n !== null) return asc ? a.n - b.n : b.n - a.n;
+      if (a.n !== null) return -1;
+      if (b.n !== null) return 1;
+      return asc ? a.t.localeCompare(b.t) : b.t.localeCompare(a.t);
+    });
+    var frag = document.createDocumentFragment();
+    for (var k = 0; k < pre.length; k++) frag.appendChild(pre[k].r);
+    tb.tBodies[0].appendChild(frag);
+  }
+  function restore(tb, orig) {
+    var frag = document.createDocumentFragment();
+    for (var k = 0; k < orig.length; k++) frag.appendChild(orig[k]);
+    tb.tBodies[0].appendChild(frag);
+  }
+  var tables = document.querySelectorAll("table");
+  for (var i = 0; i < tables.length; i++) {
+    (function (tb) {
+      if (!tb.tBodies.length || !tb.tHead) return;
+      var orig = Array.prototype.slice.call(tb.tBodies[0].rows);
+      var ths = tb.tHead.querySelectorAll("th");
+      for (var j = 0; j < ths.length; j++) {
+        (function (th, idx) {
+          th.onclick = function () {
+            var st = tb._sort || (tb._sort = { key: -1, ph: 0 });
+            if (st.key === idx) st.ph = (st.ph + 1) % 3;
+            else { st.key = idx; st.ph = 1; }
+            if (st.ph === 1) sortRows(tb, idx, true);
+            else if (st.ph === 2) sortRows(tb, idx, false);
+            else restore(tb, orig);
+            for (var k = 0; k < ths.length; k++) {
+              ths[k].classList.remove("sort-asc");
+              ths[k].classList.remove("sort-desc");
+            }
+            if (st.ph === 1) th.classList.add("sort-asc");
+            else if (st.ph === 2) th.classList.add("sort-desc");
+          };
+        })(ths[j], j);
+      }
+    })(tables[i]);
+  }
+})();
+
+</script>
+</body></html>
