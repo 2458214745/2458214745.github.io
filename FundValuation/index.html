@@ -14,34 +14,43 @@
   .summary-bar { display: flex; gap: 12px; font-size: 12px; color: #556; margin-top: 6px; flex-wrap: wrap; }
   .summary-bar b { color: #222; }
   .tblwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tblwrap { border: 1px solid #e6eaf0; border-radius: 4px; }
+  .tblwrap::-webkit-scrollbar { height: 3px; }
+  .tblwrap::-webkit-scrollbar-thumb { background: #cdd5e0; }
+  table[data-tbl] th:first-child, table[data-tbl] td:first-child {
+      position: sticky; left: 0; background: #fff; z-index: 2; }
+  table[data-tbl] thead th { position: sticky; top: 0; background: #f8f9fb; z-index: 3; }
+  .tblhint { font-size: 11px; color: #99a1ad; text-align: right; margin: 0 0 3px; }
+
+  .only-narrow { display: none; }
   table { border-collapse: collapse; font-size: 12px; width: max-content; }
   /* 固定列宽：对齐 web 版，名称列 10ch + ellipsis，表格整体横向可滑 */
   table[data-tbl]{table-layout:fixed!important;border-collapse:collapse;width:max-content!important}
   table[data-tbl] th,table[data-tbl] td{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums;box-sizing:border-box}
   table[data-tbl="hold"] th:nth-child(1),table[data-tbl="hold"] td:nth-child(1){width:7ch!important}
-  table[data-tbl="hold"] th:nth-child(2),table[data-tbl="hold"] td:nth-child(2){width:10ch!important}
-  table[data-tbl="hold"] th:nth-child(3),table[data-tbl="hold"] td:nth-child(3){width:5ch!important}
-  table[data-tbl="hold"] th:nth-child(4),table[data-tbl="hold"] td:nth-child(4){width:7.5ch!important}
-  table[data-tbl="hold"] th:nth-child(5),table[data-tbl="hold"] td:nth-child(5){width:7.5ch!important}
-  table[data-tbl="hold"] th:nth-child(6),table[data-tbl="hold"] td:nth-child(6){width:6ch!important}
-  table[data-tbl="hold"] th:nth-child(7),table[data-tbl="hold"] td:nth-child(7){width:6ch!important}
-  table[data-tbl="hold"] th:nth-child(8),table[data-tbl="hold"] td:nth-child(8){width:6ch!important}
-  table[data-tbl="hold"] th:nth-child(9),table[data-tbl="hold"] td:nth-child(9){width:6ch!important}
-  table[data-tbl="hold"] th:nth-child(10),table[data-tbl="hold"] td:nth-child(10){width:6ch!important}
-  table[data-tbl="hold"] th:nth-child(11),table[data-tbl="hold"] td:nth-child(11){width:6ch!important}
-  table[data-tbl="hold"] th:nth-child(12),table[data-tbl="hold"] td:nth-child(12){width:6ch!important}
+  table[data-tbl="hold"] th:nth-child(2),table[data-tbl="hold"] td:nth-child(2){width:18ch!important}
+  table[data-tbl="hold"] th:nth-child(3),table[data-tbl="hold"] td:nth-child(3){width:4ch!important}
+  table[data-tbl="hold"] th:nth-child(4),table[data-tbl="hold"] td:nth-child(4){width:7ch!important}
+  table[data-tbl="hold"] th:nth-child(5),table[data-tbl="hold"] td:nth-child(5){width:6.5ch!important}
+  table[data-tbl="hold"] th:nth-child(6),table[data-tbl="hold"] td:nth-child(6){width:5.5ch!important}
+  table[data-tbl="hold"] th:nth-child(7),table[data-tbl="hold"] td:nth-child(7){width:5.5ch!important}
+  table[data-tbl="hold"] th:nth-child(8),table[data-tbl="hold"] td:nth-child(8){width:5.5ch!important}
+  table[data-tbl="hold"] th:nth-child(9),table[data-tbl="hold"] td:nth-child(9){width:5.5ch!important}
+  table[data-tbl="hold"] th:nth-child(10),table[data-tbl="hold"] td:nth-child(10){width:5.5ch!important}
+  table[data-tbl="hold"] th:nth-child(11),table[data-tbl="hold"] td:nth-child(11){width:5.5ch!important}
+  table[data-tbl="hold"] th:nth-child(12),table[data-tbl="hold"] td:nth-child(12){width:5.5ch!important}
   table[data-tbl="ops"] th:nth-child(1),table[data-tbl="ops"] td:nth-child(1){width:7ch!important}
-  table[data-tbl="ops"] th:nth-child(2),table[data-tbl="ops"] td:nth-child(2){width:10ch!important}
-  table[data-tbl="ops"] th:nth-child(3),table[data-tbl="ops"] td:nth-child(3){width:5ch!important}
-  table[data-tbl="ops"] th:nth-child(4),table[data-tbl="ops"] td:nth-child(4){width:7.5ch!important}
-  table[data-tbl="ops"] th:nth-child(5),table[data-tbl="ops"] td:nth-child(5){width:7.5ch!important}
-  table[data-tbl="ops"] th:nth-child(6),table[data-tbl="ops"] td:nth-child(6){width:6.5ch!important}
-  table[data-tbl="ops"] th:nth-child(7),table[data-tbl="ops"] td:nth-child(7){width:6ch!important}
-  table[data-tbl="ops"] th:nth-child(8),table[data-tbl="ops"] td:nth-child(8){width:6ch!important}
-  table[data-tbl="ops"] th:nth-child(9),table[data-tbl="ops"] td:nth-child(9){width:6ch!important}
-  table[data-tbl="ops"] th:nth-child(10),table[data-tbl="ops"] td:nth-child(10){width:6ch!important}
-  table[data-tbl="ops"] th:nth-child(11),table[data-tbl="ops"] td:nth-child(11){width:6ch!important}
-  table[data-tbl="ops"] th:nth-child(12),table[data-tbl="ops"] td:nth-child(12){width:6ch!important}
+  table[data-tbl="ops"] th:nth-child(2),table[data-tbl="ops"] td:nth-child(2){width:18ch!important}
+  table[data-tbl="ops"] th:nth-child(3),table[data-tbl="ops"] td:nth-child(3){width:4ch!important}
+  table[data-tbl="ops"] th:nth-child(4),table[data-tbl="ops"] td:nth-child(4){width:7ch!important}
+  table[data-tbl="ops"] th:nth-child(5),table[data-tbl="ops"] td:nth-child(5){width:6.5ch!important}
+  table[data-tbl="ops"] th:nth-child(6),table[data-tbl="ops"] td:nth-child(6){width:5.5ch!important}
+  table[data-tbl="ops"] th:nth-child(7),table[data-tbl="ops"] td:nth-child(7){width:5.5ch!important}
+  table[data-tbl="ops"] th:nth-child(8),table[data-tbl="ops"] td:nth-child(8){width:5.5ch!important}
+  table[data-tbl="ops"] th:nth-child(9),table[data-tbl="ops"] td:nth-child(9){width:5.5ch!important}
+  table[data-tbl="ops"] th:nth-child(10),table[data-tbl="ops"] td:nth-child(10){width:5.5ch!important}
+  table[data-tbl="ops"] th:nth-child(11),table[data-tbl="ops"] td:nth-child(11){width:5.5ch!important}
+  table[data-tbl="ops"] th:nth-child(12),table[data-tbl="ops"] td:nth-child(12){width:5.5ch!important}
   th, td { border: 1px solid #ddd; padding: 7px 5px; white-space: nowrap; text-align: center;
       vertical-align: middle; line-height: 1.4; font-variant-numeric: tabular-nums; }
   th { background: #f8f9fb; font-weight: 600; color: #445; }
@@ -63,43 +72,141 @@
       background: rgba(17,20,26,.92); color: #fff; padding: 9px 14px; border-radius: 8px;
       font-size: 13px; z-index: 9999; opacity: 0; transition: opacity .3s; pointer-events: none;
       white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
+  /* 2026-12-10 重构（第二版）：窄容器下不隐藏列、不裁列、不横向滑动。
+     触发改为 html.narrow（JS 实测容器宽度），不再依赖媒体查询——App WebView
+     的视口宽度报告不可靠，媒体查询曾整段不生效。12 项全部展示：
+     代码+名称一行 / 类型·金额·盈亏一行 / T~T-5 六列一行 / 5日单独一行。 */
+  html.narrow body { padding: 3px; }
+  html.narrow .card { padding: 8px 4px; margin-bottom: 6px; border-radius: 8px; }
+  html.narrow h3 { font-size: 15px; margin-bottom: 8px; }
+  html.narrow .sub-line { margin-bottom: 4px; }
+  html.narrow .summary-bar { gap: 9px; margin-top: 4px; }
+  html.narrow .container { max-width: 100%; }
+  html.narrow table[data-tbl] {
+    display: block !important; width: 100% !important; max-width: 100% !important;
+    table-layout: auto !important; border-collapse: separate !important; }
+  html.narrow table[data-tbl] thead { display: none !important; }
+  html.narrow table[data-tbl] tbody { display: block !important; width: 100% !important; }
+  html.narrow table[data-tbl] tr {
+    display: grid !important; grid-template-columns: repeat(42, minmax(0, 1fr));
+    background: #fff !important; border: 1px solid #e8ecf2; border-radius: 10px;
+    width: 100% !important; padding: 5px; margin-bottom: 5px; }
+  html.narrow table[data-tbl] td {
+    display: block !important; position: static !important; left: auto !important;
+    width: auto !important; border: none !important; background: transparent !important;
+    padding: 0 !important; text-align: left !important; line-height: 1.45;
+    font-size: 12px; white-space: normal !important; overflow: visible !important;
+    text-overflow: clip !important; overflow-wrap: anywhere; }
+  html.narrow table[data-tbl] td::before {
+    display: block; font-size: 10px; color: #9aa4b2; line-height: 1.4; font-weight: 400; }
+  html.narrow table[data-tbl] td:nth-child(1) {
+    grid-column: 1 / 7; font-size: 11px; color: #8a93a2; letter-spacing: .3px;
+    align-self: center; }
+  html.narrow table[data-tbl] td:nth-child(2) {
+    grid-column: 7 / 43; font-size: 15px; font-weight: 600; color: #1f2937;
+    align-self: center; line-height: 1.35;
+    display: -webkit-box !important; -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2; white-space: normal !important;
+    overflow: hidden !important; text-overflow: clip !important; }
+  html.narrow table[data-tbl] td:nth-child(3),
+  html.narrow table[data-tbl] td:nth-child(4),
+  html.narrow table[data-tbl] td:nth-child(5) { grid-column: span 14; margin-top: 3px; }
+  html.narrow table[data-tbl] td:nth-child(3)::before,
+  html.narrow table[data-tbl] td:nth-child(4)::before,
+  html.narrow table[data-tbl] td:nth-child(5)::before {
+    display: inline-block; margin-right: 4px; }
+  html.narrow table[data-tbl] td:nth-child(n+6) {
+    grid-column: span 6; text-align: center !important; margin-top: 5px;
+    font-size: 11px; line-height: 1.3; color: #6b7280;
+    padding: 4px 0 0 !important; border-top: 1px solid #edf0f4 !important; }
+  html.narrow table[data-tbl] td:nth-child(n+6)::before { font-size: 9.5px; color: #a6aeba; }
+  html.narrow table[data-tbl] td:nth-child(12) {
+    font-weight: 600; color: #374151;
+    border-left: 1px solid #eaeef4 !important; }
+  html.narrow table[data-tbl] td:nth-child(12)::before {
+    font-weight: 400; }
+  html.narrow table[data-tbl] td.empty-tip {
+    grid-column: 1 / -1; text-align: center !important; color: #97a1b0;
+    padding: 10px 0 !important; }
+
+  /* 字段标签：本版被误删过一次，改动时别整块替换 */
+  html.narrow table[data-tbl="hold"] td:nth-child(3)::before { content: "类型"; }
+  html.narrow table[data-tbl="hold"] td:nth-child(4)::before { content: "金额"; }
+  html.narrow table[data-tbl="hold"] td:nth-child(5)::before { content: "盈亏"; }
+  html.narrow table[data-tbl="hold"] td:nth-child(6)::before { content: "T"; }
+  html.narrow table[data-tbl="hold"] td:nth-child(7)::before { content: "T-1"; }
+  html.narrow table[data-tbl="hold"] td:nth-child(8)::before { content: "T-2"; }
+  html.narrow table[data-tbl="hold"] td:nth-child(9)::before { content: "T-3"; }
+  html.narrow table[data-tbl="hold"] td:nth-child(10)::before { content: "T-4"; }
+  html.narrow table[data-tbl="hold"] td:nth-child(11)::before { content: "T-5"; }
+  html.narrow table[data-tbl="hold"] td:nth-child(12)::before { content: "5日"; }
+  html.narrow table[data-tbl="ops"] td:nth-child(3)::before { content: "类型"; }
+  html.narrow table[data-tbl="ops"] td:nth-child(4)::before { content: "金额"; }
+  html.narrow table[data-tbl="ops"] td:nth-child(5)::before { content: "状态"; }
+  html.narrow table[data-tbl="ops"] td:nth-child(6)::before { content: "T"; }
+  html.narrow table[data-tbl="ops"] td:nth-child(7)::before { content: "T-1"; }
+  html.narrow table[data-tbl="ops"] td:nth-child(8)::before { content: "T-2"; }
+  html.narrow table[data-tbl="ops"] td:nth-child(9)::before { content: "T-3"; }
+  html.narrow table[data-tbl="ops"] td:nth-child(10)::before { content: "T-4"; }
+  html.narrow table[data-tbl="ops"] td:nth-child(11)::before { content: "T-5"; }
+  html.narrow table[data-tbl="ops"] td:nth-child(12)::before { content: "5日"; }
+  /* 卡片之间做轻区分：偶数卡换一层极淡冷灰，盈亏格按正负给淡色块 */
+  html.narrow table[data-tbl] tbody tr:nth-child(even) { background: #f8fafc !important; }
+  html.narrow table[data-tbl="hold"] td:nth-child(5) { border-radius: 6px; }
+  html.narrow table[data-tbl="hold"] td:nth-child(5).up {
+    background: #fdf2f1 !important; padding: 1px 5px !important; }
+  html.narrow table[data-tbl="hold"] td:nth-child(5).down {
+    background: #eef8f1 !important; padding: 1px 5px !important; }
+  html.narrow .card-hold, html.narrow .card-watch,
+  html.narrow .card-stale, html.narrow .card-trade { border-left-color: #e8ecf2; }
+  html.narrow .card { box-shadow: 0 1px 3px #0000000d; }
+  html.narrow .tblwrap { border: none; overflow: visible; }
+  html.narrow .tblhint { display: none; }
 </style></head><body><div class="container">
 <section class="card card-watch">
 <h3>持仓概况</h3>
-<div class="sub-line">📅 2026-12-07 ⏰ 生成时间 14:00:42</div>
-<div class="summary-bar"><span>共 <b>7</b> 只</span><span>约 <b>13964</b> 元</span><span>今日预计总盈亏 <b class="fall">-392.02</b> 元</span></div>
+<div class="sub-line">2026-12-10 · 生成 13:59:37</div>
+<div class="summary-bar"><span>共 <b>7</b> 只</span><span>约 <b>19289</b> 元</span><span>今日预计总盈亏 <b class="rise">+349.84</b> 元</span></div>
 </section>
 <section class="card card-hold">
 <h3>持仓</h3>
+<div class="tblhint"><span class="only-wide">← 左右滑动看全部列（代码列固定） →</span></div>
 <div class="tblwrap"><table data-tbl="hold"><thead><tr><th>代码</th><th>基金名称</th><th>类型</th><th>持仓金额</th><th>盈亏</th><th>T</th><th>T-1</th><th>T-2</th><th>T-3</th><th>T-4</th><th>T-5</th><th>5日</th></tr></thead><tbody>
-<tr><td><a class="code" href="http://www.paopaojun.com/funds/019548" target="_blank" rel="noopener">019548</a></td><td>招商纳斯达克100ETF联接(QDII)C</td><td>t+2</td><td>6334</td><td class="fall" data-num="-164.05">164.05</td><td class="fall tcol" data-num="-2.59">2.59</td><td class="rise tcol" data-num="+0.85">0.85</td><td class="fall tcol" data-num="-0.50">0.50</td><td class="rise tcol" data-num="+1.61">1.61</td><td class="rise tcol" data-num="+1.19">1.19</td><td class="rise tcol" data-num="+2.41">2.41</td><td class="rise" data-num="+5.66">5.66</td></tr>
-<tr><td><a class="code" href="http://www.paopaojun.com/funds/018147" target="_blank" rel="noopener">018147</a></td><td>建信新兴市场优选混合(QDII)C</td><td>t+2</td><td>4402</td><td class="fall" data-num="-109.20">109.20</td><td class="fall tcol" data-num="-3.21">3.21</td><td class="rise tcol" data-num="+4.24">4.24</td><td class="fall tcol" data-num="-1.17">1.17</td><td class="rise tcol" data-num="+3.71">3.71</td><td class="rise tcol" data-num="+6.02">6.02</td><td class="tcol" data-num="+0.00">0.00</td><td class="rise" data-num="+13.27">13.27</td></tr>
-<tr><td><a class="code" href="http://www.paopaojun.com/funds/011370" target="_blank" rel="noopener">011370</a></td><td>华商均衡成长混合C</td><td>t+1</td><td>1827</td><td class="fall" data-num="-53.84">53.84</td><td class="fall tcol" data-num="-6.51">6.51</td><td class="fall tcol" data-num="-6.29">6.29</td><td class="fall tcol" data-num="-0.23">0.23</td><td class="rise tcol" data-num="+2.46">2.46</td><td class="fall tcol" data-num="-1.71">1.71</td><td class="rise tcol" data-num="+8.22">8.22</td><td class="rise" data-num="+1.90">1.90</td></tr>
-<tr><td><a class="code" href="http://www.paopaojun.com/funds/016665" target="_blank" rel="noopener">016665</a></td><td>天弘全球高端制造混合(QDII)C</td><td>t+2</td><td>1093</td><td class="fall" data-num="-56.29">56.29</td><td class="fall tcol" data-num="-5.15">5.15</td><td class="rise tcol" data-num="+1.67">1.67</td><td class="rise tcol" data-num="+0.11">0.11</td><td class="rise tcol" data-num="+1.00">1.00</td><td class="rise tcol" data-num="+6.27">6.27</td><td class="rise tcol" data-num="+7.89">7.89</td><td class="rise" data-num="+17.86">17.86</td></tr>
-<tr><td><a class="code" href="http://www.paopaojun.com/funds/012752" target="_blank" rel="noopener">012752</a></td><td>建信纳斯达克100指数C(QDII)</td><td>t+2</td><td>173</td><td class="fall" data-num="-4.48">4.48</td><td class="fall tcol" data-num="-2.59">2.59</td><td class="rise tcol" data-num="+0.88">0.88</td><td class="fall tcol" data-num="-0.58">0.58</td><td class="rise tcol" data-num="+1.62">1.62</td><td class="rise tcol" data-num="+1.16">1.16</td><td class="tcol" data-num="+0.00">0.00</td><td class="rise" data-num="+3.10">3.10</td></tr>
-<tr><td><a class="code" href="http://www.paopaojun.com/funds/290008" target="_blank" rel="noopener">290008</a></td><td>泰信发展主题混合</td><td>t+1</td><td>89</td><td class="fall" data-num="-1.23">1.23</td><td class="fall tcol" data-num="-1.38">1.38</td><td class="fall tcol" data-num="-5.12">5.12</td><td class="rise tcol" data-num="+1.37">1.37</td><td class="tcol" data-num="+0.00">0.00</td><td class="fall tcol" data-num="-0.46">0.46</td><td class="rise tcol" data-num="+2.25">2.25</td><td class="fall" data-num="-2.11">2.11</td></tr>
-<tr><td><a class="code" href="http://www.paopaojun.com/funds/014916" target="_blank" rel="noopener">014916</a></td><td>财通匠心优选一年持有期混合C</td><td>t+1</td><td>46</td><td class="fall" data-num="-2.93">2.93</td><td class="fall tcol" data-num="-6.37">6.37</td><td class="fall tcol" data-num="-6.05">6.05</td><td class="fall tcol" data-num="-0.07">0.07</td><td class="rise tcol" data-num="+2.22">2.22</td><td class="fall tcol" data-num="-1.58">1.58</td><td class="rise tcol" data-num="+5.28">5.28</td><td class="fall" data-num="-0.56">0.56</td></tr>
+<tr><td><a class="code" href="http://www.paopaojun.com/funds/019548" target="_blank" rel="noopener">019548</a></td><td>招商纳斯达克100ETF联接(QDII)C</td><td>t+2</td><td>6,137</td><td class="rise" data-num="+36.82">+36.82</td><td class="rise tcol" data-num="+0.60">+0.60</td><td class="rise tcol" data-num="+0.82">+0.82</td><td class="fall tcol" data-num="-1.51">-1.51</td><td class="fall tcol" data-num="-2.44">-2.44</td><td class="rise tcol" data-num="+0.85">+0.85</td><td class="fall tcol" data-num="-0.50">-0.50</td><td class="fall" data-num="-2.79">-2.79</td></tr>
+<tr><td><a class="code" href="http://www.paopaojun.com/funds/018147" target="_blank" rel="noopener">018147</a></td><td>建信新兴市场优选混合(QDII)C</td><td>t+2</td><td>6,051</td><td class="rise" data-num="+205.30">+205.30</td><td class="rise tcol" data-num="+2.55">+2.55</td><td class="tcol" data-num="+0.00">+0.00</td><td class="fall tcol" data-num="-4.28">-4.28</td><td class="fall tcol" data-num="-4.99">-4.99</td><td class="rise tcol" data-num="+4.24">+4.24</td><td class="fall tcol" data-num="-1.17">-1.17</td><td class="fall" data-num="-6.31">-6.31</td></tr>
+<tr><td><a class="code" href="http://www.paopaojun.com/funds/016665" target="_blank" rel="noopener">016665</a></td><td>天弘全球高端制造混合(QDII)C</td><td>t+2</td><td>3,018</td><td class="rise" data-num="+42.25">+42.25</td><td class="rise tcol" data-num="+1.40">+1.40</td><td class="rise tcol" data-num="+1.22">+1.22</td><td class="fall tcol" data-num="-3.24">-3.24</td><td class="fall tcol" data-num="-4.90">-4.90</td><td class="rise tcol" data-num="+1.67">+1.67</td><td class="rise tcol" data-num="+0.11">+0.11</td><td class="fall" data-num="-5.20">-5.20</td></tr>
+<tr><td><a class="code" href="http://www.paopaojun.com/funds/011370" target="_blank" rel="noopener">011370</a></td><td>华商均衡成长混合C</td><td>t+1</td><td>3,750</td><td class="rise" data-num="+61.13">+61.13</td><td class="rise tcol" data-num="+1.63">+1.63</td><td class="fall tcol" data-num="-1.73">-1.73</td><td class="rise tcol" data-num="+2.51">+2.51</td><td class="fall tcol" data-num="-5.30">-5.30</td><td class="fall tcol" data-num="-6.29">-6.29</td><td class="fall tcol" data-num="-0.23">-0.23</td><td class="fall" data-num="-10.81">-10.81</td></tr>
+<tr><td><a class="code" href="http://www.paopaojun.com/funds/012752" target="_blank" rel="noopener">012752</a></td><td>建信纳斯达克100指数C(QDII)</td><td>t+2</td><td>199</td><td class="rise" data-num="+1.19">+1.19</td><td class="rise tcol" data-num="+0.60">+0.60</td><td class="rise tcol" data-num="+0.77">+0.77</td><td class="fall tcol" data-num="-1.49">-1.49</td><td class="fall tcol" data-num="-2.42">-2.42</td><td class="rise tcol" data-num="+0.88">+0.88</td><td class="fall tcol" data-num="-0.58">-0.58</td><td class="fall" data-num="-2.85">-2.85</td></tr>
+<tr><td><a class="code" href="http://www.paopaojun.com/funds/014916" target="_blank" rel="noopener">014916</a></td><td>财通匠心优选一年持有期混合C</td><td>t+1</td><td>44</td><td class="rise" data-num="+1.02">+1.02</td><td class="rise tcol" data-num="+2.32">+2.32</td><td class="fall tcol" data-num="-1.66">-1.66</td><td class="rise tcol" data-num="+1.44">+1.44</td><td class="fall tcol" data-num="-4.97">-4.97</td><td class="fall tcol" data-num="-6.05">-6.05</td><td class="fall tcol" data-num="-0.07">-0.07</td><td class="fall" data-num="-11.00">-11.00</td></tr>
+<tr><td><a class="code" href="http://www.paopaojun.com/funds/290008" target="_blank" rel="noopener">290008</a></td><td>泰信发展主题混合</td><td>t+1</td><td>90</td><td class="rise" data-num="+2.12">+2.12</td><td class="rise tcol" data-num="+1.18">+1.18</td><td class="fall tcol" data-num="-1.24">-1.24</td><td class="rise tcol" data-num="+2.87">+2.87</td><td class="fall tcol" data-num="-0.56">-0.56</td><td class="fall tcol" data-num="-5.12">-5.12</td><td class="rise tcol" data-num="+1.37">+1.37</td><td class="fall" data-num="-2.83">-2.83</td></tr>
 
 </tbody></table></div>
 </section>
 <section class="card card-trade">
-<h3>近期操作 · 2026-12-07（最新交易日）</h3>
+<h3>近期操作 · 2026-12-10（最新交易日）</h3>
 <div class="tblwrap"><table data-tbl="ops"><thead><tr><th>代码</th><th>基金名称</th><th>类型</th><th>金额</th><th>状态</th><th>T</th><th>T-1</th><th>T-2</th><th>T-3</th><th>T-4</th><th>T-5</th><th>5日</th></tr></thead><tbody>
-<tr><td><a class="code" href="http://www.paopaojun.com/funds/011370" target="_blank" rel="noopener">011370</a></td><td>华商均衡成长混合C</td><td>t+1</td><td class="rise" data-num="+1000">+1000</td><td>待定</td><td class="fall tcol" data-num="-6.51">6.51</td><td class="fall tcol" data-num="-6.29">6.29</td><td class="fall tcol" data-num="-0.23">0.23</td><td class="rise tcol" data-num="+2.46">2.46</td><td class="fall tcol" data-num="-1.71">1.71</td><td class="rise tcol" data-num="+8.22">8.22</td><td class="rise" data-num="+1.90">1.90</td></tr>
+<tr><td><a class="code" href="http://www.paopaojun.com/funds/018147" target="_blank" rel="noopener">018147</a></td><td>建信新兴市场优选混合(QDII)C</td><td>t+2</td><td class="fall" data-num="-3000">-3000</td><td>待定</td><td class="rise tcol" data-num="+2.55">+2.55</td><td class="tcol" data-num="+0.00">+0.00</td><td class="fall tcol" data-num="-4.28">-4.28</td><td class="fall tcol" data-num="-4.99">-4.99</td><td class="rise tcol" data-num="+4.24">+4.24</td><td class="fall tcol" data-num="-1.17">-1.17</td><td class="fall" data-num="-6.31">-6.31</td></tr>
+<tr><td><a class="code" href="http://www.paopaojun.com/funds/016665" target="_blank" rel="noopener">016665</a></td><td>天弘全球高端制造混合(QDII)C</td><td>t+2</td><td class="fall" data-num="-1000">-1000</td><td>待定</td><td class="rise tcol" data-num="+1.40">+1.40</td><td class="rise tcol" data-num="+1.22">+1.22</td><td class="fall tcol" data-num="-3.24">-3.24</td><td class="fall tcol" data-num="-4.90">-4.90</td><td class="rise tcol" data-num="+1.67">+1.67</td><td class="rise tcol" data-num="+0.11">+0.11</td><td class="fall" data-num="-5.20">-5.20</td></tr>
+<tr><td><a class="code" href="http://www.paopaojun.com/funds/290008" target="_blank" rel="noopener">290008</a></td><td>泰信发展主题混合</td><td>t+1</td><td class="fall" data-num="-90">-90</td><td>待定</td><td class="rise tcol" data-num="+1.18">+1.18</td><td class="fall tcol" data-num="-1.24">-1.24</td><td class="rise tcol" data-num="+2.87">+2.87</td><td class="fall tcol" data-num="-0.56">-0.56</td><td class="fall tcol" data-num="-5.12">-5.12</td><td class="rise tcol" data-num="+1.37">+1.37</td><td class="fall" data-num="-2.83">-2.83</td></tr>
 </tbody></table></div>
 </section>
 <section class="card card-trade">
-<h3>近期操作 · 2026-12-04（上一交易日）</h3>
+<h3>近期操作 · 2026-12-09（上一交易日）</h3>
 <div class="tblwrap"><table data-tbl="ops"><thead><tr><th>代码</th><th>基金名称</th><th>类型</th><th>金额</th><th>状态</th><th>T</th><th>T-1</th><th>T-2</th><th>T-3</th><th>T-4</th><th>T-5</th><th>5日</th></tr></thead><tbody>
-<tr><td><a class="code" href="http://www.paopaojun.com/funds/018147" target="_blank" rel="noopener">018147</a></td><td>建信新兴市场优选混合(QDII)C</td><td>t+2</td><td class="rise" data-num="+1000">+1000</td><td>待定</td><td class="fall tcol" data-num="-3.21">3.21</td><td class="rise tcol" data-num="+4.24">4.24</td><td class="fall tcol" data-num="-1.17">1.17</td><td class="rise tcol" data-num="+3.71">3.71</td><td class="rise tcol" data-num="+6.02">6.02</td><td class="tcol" data-num="+0.00">0.00</td><td class="rise" data-num="+13.27">13.27</td></tr>
-<tr><td><a class="code" href="http://www.paopaojun.com/funds/011370" target="_blank" rel="noopener">011370</a></td><td>华商均衡成长混合C</td><td>t+1</td><td class="rise" data-num="+1000">+1000</td><td>结算中</td><td class="fall tcol" data-num="-6.51">6.51</td><td class="fall tcol" data-num="-6.29">6.29</td><td class="fall tcol" data-num="-0.23">0.23</td><td class="rise tcol" data-num="+2.46">2.46</td><td class="fall tcol" data-num="-1.71">1.71</td><td class="rise tcol" data-num="+8.22">8.22</td><td class="rise" data-num="+1.90">1.90</td></tr>
+<tr><td><a class="code" href="http://www.paopaojun.com/funds/018147" target="_blank" rel="noopener">018147</a></td><td>建信新兴市场优选混合(QDII)C</td><td>t+2</td><td class="rise" data-num="+1000">+1000</td><td>待定</td><td class="rise tcol" data-num="+2.55">+2.55</td><td class="tcol" data-num="+0.00">+0.00</td><td class="fall tcol" data-num="-4.28">-4.28</td><td class="fall tcol" data-num="-4.99">-4.99</td><td class="rise tcol" data-num="+4.24">+4.24</td><td class="fall tcol" data-num="-1.17">-1.17</td><td class="fall" data-num="-6.31">-6.31</td></tr>
+<tr><td><a class="code" href="http://www.paopaojun.com/funds/011370" target="_blank" rel="noopener">011370</a></td><td>华商均衡成长混合C</td><td>t+1</td><td class="rise" data-num="+1000">+1000</td><td>结算中</td><td class="rise tcol" data-num="+1.63">+1.63</td><td class="fall tcol" data-num="-1.73">-1.73</td><td class="rise tcol" data-num="+2.51">+2.51</td><td class="fall tcol" data-num="-5.30">-5.30</td><td class="fall tcol" data-num="-6.29">-6.29</td><td class="fall tcol" data-num="-0.23">-0.23</td><td class="fall" data-num="-10.81">-10.81</td></tr>
+<tr><td><a class="code" href="http://www.paopaojun.com/funds/016665" target="_blank" rel="noopener">016665</a></td><td>天弘全球高端制造混合(QDII)C</td><td>t+2</td><td class="rise" data-num="+1000">+1000</td><td>待定</td><td class="rise tcol" data-num="+1.40">+1.40</td><td class="rise tcol" data-num="+1.22">+1.22</td><td class="fall tcol" data-num="-3.24">-3.24</td><td class="fall tcol" data-num="-4.90">-4.90</td><td class="rise tcol" data-num="+1.67">+1.67</td><td class="rise tcol" data-num="+0.11">+0.11</td><td class="fall" data-num="-5.20">-5.20</td></tr>
 </tbody></table></div>
 </section>
 <section class="card card-trade">
-<h3>近期操作 · 2026-12-03（上上交易日）</h3>
+<h3>近期操作 · 2026-12-08（上上交易日）</h3>
+<div class="tblwrap"><table data-tbl="ops"><thead><tr><th>代码</th><th>基金名称</th><th>类型</th><th>金额</th><th>状态</th><th>T</th><th>T-1</th><th>T-2</th><th>T-3</th><th>T-4</th><th>T-5</th><th>5日</th></tr></thead><tbody>
+<tr><td><a class="code" href="http://www.paopaojun.com/funds/018147" target="_blank" rel="noopener">018147</a></td><td>建信新兴市场优选混合(QDII)C</td><td>t+2</td><td class="rise" data-num="+1000">+1000</td><td>结算中</td><td class="rise tcol" data-num="+2.55">+2.55</td><td class="tcol" data-num="+0.00">+0.00</td><td class="fall tcol" data-num="-4.28">-4.28</td><td class="fall tcol" data-num="-4.99">-4.99</td><td class="rise tcol" data-num="+4.24">+4.24</td><td class="fall tcol" data-num="-1.17">-1.17</td><td class="fall" data-num="-6.31">-6.31</td></tr>
+<tr><td><a class="code" href="http://www.paopaojun.com/funds/016665" target="_blank" rel="noopener">016665</a></td><td>天弘全球高端制造混合(QDII)C</td><td>t+2</td><td class="rise" data-num="+1000">+1000</td><td>结算中</td><td class="rise tcol" data-num="+1.40">+1.40</td><td class="rise tcol" data-num="+1.22">+1.22</td><td class="fall tcol" data-num="-3.24">-3.24</td><td class="fall tcol" data-num="-4.90">-4.90</td><td class="rise tcol" data-num="+1.67">+1.67</td><td class="rise tcol" data-num="+0.11">+0.11</td><td class="fall" data-num="-5.20">-5.20</td></tr>
+</tbody></table></div>
 </section>
 
-<div class="foot">由 App 本地数据生成 · 基准日 2026-12-07 · 净值来源东财 pingzhongdata · T 为当日涨跌（净值已出用实际，未出用估值） · 已清仓按交易台账推算，最多 14 只</div>
+<div class="foot">由 App 本地数据生成 · 基准日 2026-12-10 · 净值来源东财 pingzhongdata · T 为当日涨跌（净值已出用实际，未出用估值） · 已清仓按交易台账推算，最多 14 只</div>
 </div>
 <script>
 (function () {
@@ -127,6 +234,49 @@
       cell.setAttribute("title", cd + " · " + cell.textContent);
       cell.addEventListener("click", function () { toast(cd + " · " + cell.textContent); });
     })(c[1], code);
+  }
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  /* 实测容器宽度决定是否切卡片布局，不依赖媒体查询 */
+  function fit() {
+    var root = document.documentElement;
+    root.classList.remove("narrow");
+    var tbl = document.querySelector("table[data-tbl]");
+    if (!tbl) { return; }
+    var wrap = tbl.parentNode;
+    var vw = root.clientWidth || window.innerWidth || 0;
+    var need = tbl.scrollWidth || 0;
+    var have = (wrap && wrap.clientWidth) || 0;
+    var narrow = vw < 640 || (need > 0 && have > 0 && need > have + 4);
+    if (narrow) { root.classList.add("narrow"); }
+  }
+  function schedule() {
+    if (window.requestAnimationFrame) {
+      requestAnimationFrame(function () { requestAnimationFrame(fit); });
+    } else { setTimeout(fit, 30); }
+  }
+  schedule();
+  window.addEventListener("resize", schedule);
+  window.addEventListener("orientationchange", schedule);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(schedule); }
+  setTimeout(fit, 150);
+  setTimeout(fit, 600);
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  /* 盈亏格按正负打标，供窄屏淡色块使用 */
+  var rows = document.querySelectorAll('table[data-tbl="hold"] tbody tr');
+  for (var i = 0; i < rows.length; i++) {
+    var c = rows[i].cells;
+    if (!c || c.length < 5) { continue; }
+    var t = (c[4].textContent || "").trim();
+    if (!/^[+-]/.test(t)) { continue; }
+    c[4].className = (t.charAt(0) === "+") ? "up" : "down";
   }
 })();
 </script>
